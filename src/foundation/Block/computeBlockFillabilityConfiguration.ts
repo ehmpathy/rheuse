@@ -1,7 +1,7 @@
 import { BlockAxis } from './BlockAxis';
-import { BlockSize } from './BlockSize';
-import { BlockFillabilityConfiguration } from './ParentBlockConfiguration';
-import { BlockAxisFillConfiguration } from './castToBlockAxisFillConfiguration';
+import type { BlockSize } from './BlockSize';
+import type { BlockAxisFillConfiguration } from './castToBlockAxisFillConfiguration';
+import type { BlockFillabilityConfiguration } from './ParentBlockConfiguration';
 
 /**
  * defines which axises of a block are fillable by children
@@ -49,20 +49,20 @@ export const computeBlockFillabilityConfiguration = ({
     horizontally: isSecondaryAxis.horizontal
       ? { grow: true } // if it's the secondary axis, then it can always be filled safely (only primary axis has filling issues)
       : isFillingAxis.horizontal
-      ? { grow: true } // if it itself is filling, then children can fill with grow
-      : hasExplicitSize.horizontally || hasMinSize.horizontally
-      ? { grow: true } // if it has an explicit size, then children can fill with grow
-      : // : theMinSize.horizontally
-        // ? { min: theMinSize.horizontally } // if it has a min size, then children can fill with min
-        false,
+        ? { grow: true } // if it itself is filling, then children can fill with grow
+        : hasExplicitSize.horizontally || hasMinSize.horizontally
+          ? { grow: true } // if it has an explicit size, then children can fill with grow
+          : // : theMinSize.horizontally
+            // ? { min: theMinSize.horizontally } // if it has a min size, then children can fill with min
+            false,
     vertically: isSecondaryAxis.vertical
       ? { grow: true } // if it's the secondary axis, then it can always be filled safely (only primary axis has filling issues)
       : isFillingAxis.vertical
-      ? { grow: true } // if it itself is filling, then children can fill with grow
-      : hasExplicitSize.vertically || hasMinSize.vertically
-      ? { grow: true } // if it has an explicit size, then children can fill with grow
-      : // : theMinSize.vertically
-        // ? { min: theMinSize.vertically } // if it has a min size, then children can fill with min
-        false,
+        ? { grow: true } // if it itself is filling, then children can fill with grow
+        : hasExplicitSize.vertically || hasMinSize.vertically
+          ? { grow: true } // if it has an explicit size, then children can fill with grow
+          : // : theMinSize.vertically
+            // ? { min: theMinSize.vertically } // if it has a min size, then children can fill with min
+            false,
   };
 };

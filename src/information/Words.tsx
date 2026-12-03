@@ -1,4 +1,4 @@
-import { UnexpectedCodePathError } from '@ehmpathy/error-fns';
+import { UnexpectedCodePathError } from 'helpful-errors';
 import { DomainObject } from 'domain-objects';
 import React, { ReactNode } from 'react';
 import { TextProps } from 'react-native';

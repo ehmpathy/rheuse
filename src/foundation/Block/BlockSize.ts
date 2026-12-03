@@ -1,7 +1,7 @@
 import {
-  PrimitiveDimensionValue,
   isOfPrimitiveDimensionValue,
-} from '../../primitives/Primitive';
+  type PrimitiveDimensionValue,
+} from '@/src/primitives/Primitive';
 
 /**
  * values that the dimensions of a block can have

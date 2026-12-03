@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "declaration": true,
-    "importsNotUsedAsValues": "remove",
     "noPropertyAccessFromIndexSignature": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
@@ -13,15 +12,32 @@
     "target": "es2020",
     "jsx": "react",
     "lib": [
-      "DOM"
-    ]
+      "DOM",
+      "ES2023"
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "types": [
+      "node",
+      "jest"
+    ],
+    "incremental": true,
+    "module": "node16",
+    "moduleResolution": "node16"
   },
-  "extends": "@tsconfig/node-lts-strictest/tsconfig.json",
+  "extends": [
+    "@tsconfig/strictest/tsconfig.json",
+    "@tsconfig/node20/tsconfig.json"
+  ],
   "include": [
     "**/*.ts",
     "**/*.tsx"
   ],
   "exclude": [
+    ".agent/.cache",
     "dist",
     "coverage",
     "node_modules"

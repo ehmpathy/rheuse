@@ -1,5 +1,10 @@
-import { PrimitiveDimensionValue } from '../../primitives/Primitive';
-import { BlockDimensionValue, BlockDimensions, BlockSize } from './BlockSize';
+import type { PrimitiveDimensionValue } from '@/src/primitives/Primitive';
+
+import type {
+  BlockDimensions,
+  BlockDimensionValue,
+  BlockSize,
+} from './BlockSize';
 
 /**
  * specifies the size of the block
