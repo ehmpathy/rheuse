@@ -1,0 +1,32 @@
+# dpdm exclude patterns — each entry is joined with | into a single --exclude regex.
+#
+# an empty `exclude: []` means dpdm checks every file for cycles, node_modules included. this is
+# the org policy `rule.forbid.dpdm-exclude-change`: we check dependencies too, because a prod-dep
+# cycle ships to consumers.
+#
+# when an entry is allowed:
+# - a type-only cycle: never. --transform erases type imports before analysis, so none is owed
+# - a test file: never. the '!(*.test).{ts,tsx}' glob already drops test files
+# - a require cycle inside a third-party devDependency: allowed, one entry per package, each with
+#   a comment that cites the cycle and the upstream issue
+# - a require cycle inside a prod dependency: never. it ships to consumers — dispatch the fix
+#   upstream or replace the dependency. one carve-out: a platform peer, below
+#
+# an entry of `node_modules` (or dpdm's own `/node_modules/` default) disables the check across
+# every consumer repo, and the declapract check rejects it.
+#
+# a platform peer the consumer supplies (react native itself) ships no cycle from this package, so
+# it may be excluded by its own package path. carve-out: ehmpathy/rhachet-roles-ehmpathy#1620
+#
+# each entry is the package's own path segment, slash-bound on both sides, so it matches that one
+# package and no kin package (`react-native-reanimated`, `@react-native-community/*` stay checked).
+# the segment omits the `node_modules` prefix on purpose: the practice check reads any entry that
+# contains `node_modules` as a whole-tree exclude, and its fix would strip it.
+exclude:
+  # react-native: flow sources (`import typeof`) crash dpdm, and its Libraries/ + src/private/ contain
+  # require cycles by design (e.g. Animated/NativeAnimatedHelper <-> Animated/AnimatedEvent)
+  - /react-native/
+  # @react-native/*: react native's own scoped packages, in the same cycles
+  - /@react-native/
+  # expo-router: the router platform peer, with cycles of its own
+  - /expo-router/

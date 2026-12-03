@@ -1,11 +1,11 @@
-import { UnexpectedCodePathError } from '@ehmpathy/error-fns';
+import { UnexpectedCodePathError } from 'helpful-errors';
 
 import {
-  BlockSize,
-  isOfBlockDimensionValue,
+  type BlockSize,
   isOfBlockDimensions,
+  isOfBlockDimensionValue,
 } from './BlockSize';
-import { BlockSizeInput } from './BlockSizeInput';
+import type { BlockSizeInput } from './BlockSizeInput';
 
 /**
  * a method which expands the size input into long form

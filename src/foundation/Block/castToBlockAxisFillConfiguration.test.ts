@@ -1,9 +1,9 @@
-import { given, when, then } from 'test-fns';
+import { given, then, when } from 'test-fns';
 
 import { BlockAxis } from './BlockAxis';
-import { BlockSize } from './BlockSize';
-import { ParentBlockConfiguration } from './ParentBlockConfiguration';
+import type { BlockSize } from './BlockSize';
 import { castToBlockAxisFillConfiguration } from './castToBlockAxisFillConfiguration';
+import type { ParentBlockConfiguration } from './ParentBlockConfiguration';
 
 describe('castToBlockAxisFillConfiguration', () => {
   given('parent.primary.axis is vertical', () => {

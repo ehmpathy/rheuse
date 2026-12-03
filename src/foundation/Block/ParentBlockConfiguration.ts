@@ -1,8 +1,9 @@
 import { createContext, useContext } from 'react';
-import { PickOne } from 'type-fns';
+import type { PickOne } from 'type-fns';
 
-import { PrimitiveDimensionValue } from '../../primitives/Primitive';
-import { BlockAxis } from './BlockAxis';
+import type { PrimitiveDimensionValue } from '@/src/primitives/Primitive';
+
+import type { BlockAxis } from './BlockAxis';
 
 /**
  * specifies whether and how a block is fillable in each axis

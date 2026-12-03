@@ -1,5 +1,6 @@
-import { PrimitiveStyle } from '../../primitives/Primitive';
-import { BlockAxisFillConfiguration } from './castToBlockAxisFillConfiguration';
+import type { PrimitiveStyle } from '@/src/primitives/Primitive';
+
+import type { BlockAxisFillConfiguration } from './castToBlockAxisFillConfiguration';
 
 export const castBlockAxisFillConfigurationToPrimitiveStyle = (
   fill: BlockAxisFillConfiguration,

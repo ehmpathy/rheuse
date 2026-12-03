@@ -1,13 +1,14 @@
-import { UnexpectedCodePathError } from '@ehmpathy/error-fns';
+import { UnexpectedCodePathError } from 'helpful-errors';
 
-import { PrimitiveDimensionValue } from '../../primitives/Primitive';
+import type { PrimitiveDimensionValue } from '@/src/primitives/Primitive';
+
 import { BlockAxis } from './BlockAxis';
 import {
-  BlockSize,
+  type BlockSize,
   isBlockDimensionFlexGrowUnit,
   isDimensionViewportUnit,
 } from './BlockSize';
-import { ParentBlockConfiguration } from './ParentBlockConfiguration';
+import type { ParentBlockConfiguration } from './ParentBlockConfiguration';
 
 const castDimensionViewportUnitToPixels = ({
   unit,
@@ -86,7 +87,7 @@ export const castBlockSizeToPrimitiveStyleDimensions = ({
     width: (() => {
       if (size?.mag?.width === undefined) return undefined;
       if (size.mag.width === 'fill')
-        return !!parent?.fillable.horizontally
+        return parent?.fillable.horizontally
           ? '100%' // if fillable horizontally in any method, set to 100% // !: '100%' is required in `react.native+original.web` as without this, width overflows parents (even with max width set)
           : undefined; // if the parent is not fillable, dont attempt to fill it. without this, in react.native.os _only_, it would make the child expand the parent instead of just filling it
       if (size.mag.width === 'contain') return undefined; // !: default behavior is to shrink to fit contents when in conjunction to flexStyles above; https://stackoverflow.com/a/65332769/3068233

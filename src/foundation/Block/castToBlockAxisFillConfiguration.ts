@@ -1,8 +1,8 @@
-import { UnexpectedCodePathError } from '@ehmpathy/error-fns';
+import { UnexpectedCodePathError } from 'helpful-errors';
 
 import { BlockAxis } from './BlockAxis';
-import { BlockSize } from './BlockSize';
-import { ParentBlockConfiguration } from './ParentBlockConfiguration';
+import type { BlockSize } from './BlockSize';
+import type { ParentBlockConfiguration } from './ParentBlockConfiguration';
 
 /**
  * specifies the which axises to fill within the parent block

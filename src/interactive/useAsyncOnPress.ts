@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 
-import { PrimitiveOnPressEvent } from '../primitives/PrimitivePressable';
+import type { PrimitiveOnPressEvent } from '@/src/primitives/PrimitivePressable';
 
 /**
  * an async executable onclick function, created with `useAsyncOnPress`

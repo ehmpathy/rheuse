@@ -1,0 +1,14 @@
+slug: 'eliminate-declapract-review-markers'
+source: 'peer:human'
+status:
+  choice: 'fulfilled'
+  reason: '0 before, 0 after: the only hits are copies of the order in session logs and the goals inventory'
+why:
+  ask: 'eliminate every @declapract:review marker in this branch; report count before and after'
+  purpose: 'the upgrade route never gated on the markers, so routes shipped with them'
+  benefit: 'the pr carries no unreviewed practice output'
+what:
+  outcome: '0 markers in source, tests green'
+how:
+  task: 'search walked and hidden paths; resolve or remove each marker'
+  gate: 'grepsafe finds 0 in source, hidden paths included'

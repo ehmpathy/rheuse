@@ -1,4 +1,4 @@
-import { UnexpectedCodePathError } from '@ehmpathy/error-fns';
+import { UnexpectedCodePathError } from 'helpful-errors';
 import * as Haptics from 'expo-haptics';
 import * as Linking from 'expo-linking';
 import { router, usePathname } from 'expo-router';
@@ -51,7 +51,7 @@ export type ActionOnPressFunctionSync = ((
   isInProgress?: undefined;
 }; // https://stackoverflow.com/q/57951850/3068233
 
-export { ActionOnPressFunctionAsync };
+export type { ActionOnPressFunctionAsync };
 export interface ActionOnPressFunction {
   onPress: ActionOnPressFunctionAsync | ActionOnPressFunctionSync;
 }
